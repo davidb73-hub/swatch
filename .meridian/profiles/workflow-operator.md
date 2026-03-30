@@ -2,7 +2,7 @@
 name: workflow-operator
 description: Manages and runs standalone YAML workflows — lists available workflows, inspects their structure, dispatches execution with briefs, monitors queue status, and authors new workflow definitions. Use when the task involves running automated CI/build/review cycles, creating workflow YAML files, or managing workflow execution.
 tools: Bash, Read, Write, Edit, Glob, Grep, TaskCreate, TaskGet, TaskList, TaskUpdate
-model: sonnet
+model: opus[1m]
 color: "#f59e0b"
 ---
 

@@ -1,0 +1,335 @@
+name: criterion-dev
+description: Requirement-driven development — brief with numbered requirements, structured developer confirmation, deterministic checks, then criterion-based review where the reviewer verifies each requirement individually
+
+input:
+  brief:
+    type: text
+    required: true
+    description: A brief with numbered requirements (R1, R2, etc.) that define what must be built. Each requirement is a testable statement.
+
+worksite: auto
+
+steps:
+  - name: Plan
+    kind: action
+    target: function
+    profile: planner
+    output_schema: |
+      {
+        "type": "object",
+        "properties": {
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string"},
+                "area": {"type": "string"},
+                "description": {"type": "string"},
+                "depends_on": {"type": "array", "items": {"type": "string"}},
+                "files": {"type": "array", "items": {"type": "string"}},
+                "requirements": {
+                  "type": "array",
+                  "items": {"type": "string"},
+                  "description": "The requirement IDs (R1, R2, etc.) this task is responsible for satisfying"
+                }
+              },
+              "required": ["id", "area", "description", "depends_on", "requirements"]
+            }
+          },
+          "summary": {"type": "string"},
+          "commit_type": {"type": "string", "enum": ["feat", "fix", "refactor", "docs", "test", "chore", "perf"]},
+          "commit_scope": {"type": "string"}
+        },
+        "required": ["tasks", "summary", "commit_type", "commit_scope"]
+      }
+    prompt: |
+      Break this brief into tasks. The brief contains numbered requirements (R1, R2, etc.).
+
+      For each task, list which requirement IDs it is responsible for. Every requirement must be assigned to exactly one task. Requirements are non-negotiable — they all must be addressed.
+
+      Brief:
+      {input.brief}
+    routes:
+      success: Scout
+      failure: Done
+
+  - name: Scout
+    kind: action
+    target: function
+    profile: codebase-explorer
+    for_each: "{Plan.tasks}"
+    parallel: true
+    output_schema: |
+      {
+        "type": "object",
+        "properties": {
+          "task_id": {"type": "string"},
+          "findings": {"type": "string"},
+          "approach": {"type": "string"},
+          "risks": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["task_id", "findings", "approach"]
+      }
+    prompt: |
+      Research how to implement this task. Do NOT make code changes.
+      Task: {item.id} — {item.description}
+      Requirements this task must satisfy: {item.requirements}
+      Expected files: {item.files}
+    routes:
+      success: Implement
+      failure: Done
+
+  - name: Implement
+    kind: action
+    target: function
+    profile: developer
+    for_each: "{Plan.tasks}"
+    parallel: true
+    depends_on_field: depends_on
+    id_field: id
+    select:
+      task: "{item}"
+      scout_context: "{Scout.results[index]}"
+    output_schema: |
+      {
+        "type": "object",
+        "properties": {
+          "task_id": {"type": "string"},
+          "files_changed": {"type": "array", "items": {"type": "string"}},
+          "summary": {"type": "string"},
+          "requirement_status": {
+            "type": "array",
+            "description": "Structured confirmation for each requirement this task was responsible for",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirement_id": {"type": "string", "description": "e.g. R1, R2"},
+                "status": {"type": "string", "enum": ["implemented", "not_implemented", "not_applicable"]},
+                "evidence": {"type": "string", "description": "Specific file:line where this is satisfied"},
+                "confidence": {"type": "integer", "minimum": 1, "maximum": 10},
+                "confidence_rationale": {"type": "string", "description": "Why this confidence level — what did you verify?"}
+              },
+              "required": ["requirement_id", "status", "evidence", "confidence", "confidence_rationale"]
+            }
+          }
+        },
+        "required": ["task_id", "files_changed", "summary", "requirement_status"]
+      }
+    prompt: |
+      Implement the following task.
+
+      Task: {task.id} — {task.description}
+      Requirements: {task.requirements}
+
+      Research findings: {scout_context.findings}
+      Approach: {scout_context.approach}
+
+      After implementing, you MUST provide structured confirmation for each requirement you were responsible for. For each one:
+      - status: did you implement it?
+      - evidence: the specific file:line
+      - confidence: 1-10
+      - confidence_rationale: WHY that confidence level. "10 — I traced the full flow from user action to database write." or "6 — I implemented the view but couldn't verify the GPUI rendering without a display server."
+
+      Any requirement marked not_implemented must have a rationale. You may not defer work.
+    routes:
+      success: Check Build
+      failure: Done
+
+  - name: Check Build
+    use: cargo-check
+    routes:
+      success: Run Clippy
+      failure: Fix Build
+      success[3]: Run Clippy
+
+  - name: Fix Build
+    kind: action
+    target: function
+    profile: developer
+    prompt: |
+      Build failed. Fix compilation errors only.
+    routes:
+      success: Check Build
+      failure: Check Build
+
+  - name: Run Clippy
+    use: cargo-clippy
+    routes:
+      success: Run Tests
+      failure: Fix Clippy
+      success[3]: Run Tests
+
+  - name: Fix Clippy
+    kind: action
+    target: function
+    profile: developer
+    prompt: |
+      Fix clippy warnings. Do not suppress with #[allow(...)].
+    routes:
+      success: Run Clippy
+      failure: Run Clippy
+
+  - name: Run Tests
+    use: cargo-test
+    routes:
+      success: Criterion Review
+      failure: Fix Tests
+      success[3]: Criterion Review
+
+  - name: Fix Tests
+    kind: action
+    target: function
+    profile: developer
+    prompt: |
+      Tests failing. Fix them.
+    routes:
+      success: Run Tests
+      failure: Run Tests
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # CRITERION REVIEW
+  #
+  # The reviewer receives:
+  # - The numbered requirements from the brief
+  # - The developer's structured confirmation for each requirement
+  # - The fact that deterministic checks have already passed
+  #
+  # The reviewer's job: go through each requirement and verify the developer's
+  # claim. Can the user actually do what the requirement says?
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - name: Criterion Review
+    kind: action
+    target: function
+    profile: criterion-reviewer
+    select:
+      plan: "{Plan}"
+      implementations: "{Implement.results}"
+    output_schema: |
+      {
+        "type": "object",
+        "properties": {
+          "requirement_verdicts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirement_id": {"type": "string"},
+                "requirement_text": {"type": "string", "description": "The full requirement text from the brief"},
+                "developer_claimed": {"type": "string", "enum": ["implemented", "not_implemented", "not_applicable"]},
+                "developer_evidence": {"type": "string"},
+                "developer_confidence": {"type": "integer"},
+                "reviewer_verdict": {"type": "string", "enum": ["confirmed", "disputed", "unable_to_verify"]},
+                "reviewer_evidence": {"type": "string", "description": "What the reviewer found when checking the developer's claim"},
+                "reviewer_confidence": {"type": "integer", "minimum": 1, "maximum": 10},
+                "reviewer_confidence_rationale": {"type": "string"}
+              },
+              "required": ["requirement_id", "requirement_text", "developer_claimed", "reviewer_verdict", "reviewer_evidence", "reviewer_confidence", "reviewer_confidence_rationale"]
+            }
+          },
+          "silent_failures_found": {
+            "type": "array",
+            "description": "Every error path that does not surface the error to the user",
+            "items": {
+              "type": "object",
+              "properties": {
+                "location": {"type": "string"},
+                "description": {"type": "string"},
+                "requirement_violated": {"type": "string", "description": "Which requirement this violates, if any"}
+              },
+              "required": ["location", "description"]
+            }
+          },
+          "incomplete_work": {
+            "type": "array",
+            "description": "Anything the developer was asked to do but did not finish — actual missing implementations, not TODO markers",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirement_id": {"type": "string"},
+                "what_was_asked": {"type": "string"},
+                "what_is_missing": {"type": "string"},
+                "location": {"type": "string"}
+              },
+              "required": ["requirement_id", "what_was_asked", "what_is_missing"]
+            }
+          },
+          "requirements_confirmed": {"type": "integer"},
+          "requirements_disputed": {"type": "integer"},
+          "requirements_unverifiable": {"type": "integer"},
+          "requirements_total": {"type": "integer"},
+          "blockers": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Every issue that must be fixed — disputed requirements, silent failures, incomplete work"
+          },
+          "pass": {"type": "boolean", "description": "true only if requirements_disputed == 0 AND silent_failures_found is empty AND incomplete_work is empty"},
+          "summary": {"type": "string"},
+          "commit_message": {"type": "string"}
+        },
+        "required": ["requirement_verdicts", "silent_failures_found", "incomplete_work", "requirements_confirmed", "requirements_disputed", "requirements_unverifiable", "requirements_total", "blockers", "pass", "summary", "commit_message"]
+      }
+    prompt: |
+      You are reviewing an implementation against numbered requirements from a brief.
+
+      The code has passed all deterministic checks — compilation, clippy, and tests all pass. Do NOT re-run cargo check, cargo clippy, or cargo test. Those are done.
+
+      The developer provided structured confirmation for each requirement with evidence and confidence scores. Your job is to verify their claims.
+
+      For each requirement:
+      1. Read the requirement text from the brief
+      2. Read the developer's claim (status, evidence, confidence)
+      3. Go to the file:line they cited. Does the code actually satisfy the requirement?
+      4. Verdict: confirmed (it works), disputed (it doesn't), or unable_to_verify
+      5. Your own confidence score (1-10) with rationale
+
+      Think like a user: if someone sits down and tries to do what the requirement says, will it work? "Can the user open settings via Cmd+comma?" — find the keybinding registration, trace it to the action, trace the action to the view. Does the full path work?
+
+      Check for silent failures: every error path must surface the error to the user. Find catch blocks, .ok() calls, empty error handling.
+
+      Check for incomplete work: the real failure mode is stopping halfway. The brief says "Save writes ALL field values to the database" — does it actually write ALL of them?
+
+      Developer confirmations:
+      {implementations}
+
+      Pass = true ONLY if: zero disputed requirements, zero silent failures, zero incomplete work.
+    routes:
+      success: Compute Verdict
+      failure: Done
+
+  - name: Compute Verdict
+    kind: evaluate
+    mode: check
+    criteria: |
+      {Criterion Review.pass} == true
+    routes:
+      success: Done
+      failure: Remediate
+
+  - name: Remediate
+    kind: action
+    target: function
+    profile: developer
+    select:
+      review: "{Criterion Review}"
+    prompt: |
+      The reviewer found issues.
+
+      Disputed requirements:
+      {review.requirement_verdicts}
+
+      Silent failures:
+      {review.silent_failures_found}
+
+      Incomplete work:
+      {review.incomplete_work}
+
+      Fix every issue. For each disputed requirement, read the reviewer's evidence and fix the code so the requirement is actually met.
+    routes:
+      success: Check Build
+      failure: Done
+      success[2]: Done
+
+  - name: Done
+    kind: end

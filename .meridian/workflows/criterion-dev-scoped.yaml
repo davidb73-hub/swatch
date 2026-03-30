@@ -1,0 +1,332 @@
+name: criterion-dev-scoped
+description: Scoped criterion-based development — targets specific crates, filters AST findings to changed files, keeps prompts lean
+
+input:
+  brief:
+    type: text
+    required: true
+    description: A brief with numbered requirements (R1, R2, etc.) that define what must be built
+
+steps:
+  - name: Scout
+    kind: action
+    target: function
+    profile: codebase-explorer
+    prompt: |
+      You are a Codebase Explorer. Gather all context needed to fulfill this request before any implementation begins.
+
+      Research by:
+      1. Identifying all entry points relevant to this request
+      2. Tracing full execution paths end-to-end
+      3. Mapping every type, transformation, and data model involved
+      4. Locating exact files and line numbers that will need to change
+      5. Identifying patterns and conventions the implementation must follow
+      6. Noting dependencies, gotchas, and non-obvious constraints
+
+      Return a structured report: entry points, data flow, data model, relevant files with line numbers, patterns to follow, gotchas.
+
+      Request: {input.brief}
+    routes:
+      success: Plan
+      failure: Done
+
+  - name: Plan
+    kind: action
+    target: function
+    prompt: |
+      Produce a concise implementation plan. The brief contains numbered requirements (R1, R2, etc.). Your plan must address every requirement.
+
+      For each plan step, note which requirements (R1, R2, etc.) it satisfies. Every requirement must appear in at least one step.
+
+      Do NOT make any code changes. Only output the plan.
+
+      Request: {input.brief}
+
+      Relevant Context: {Scout.response}
+    routes:
+      success: Implement
+      failure: Done
+
+  - name: Implement
+    kind: action
+    target: function
+    profile: developer
+    output_schema: |
+      {
+        "type": "object",
+        "properties": {
+          "files_changed": {"type": "array", "items": {"type": "string"}},
+          "crates_affected": {"type": "string", "description": "Space-separated crate names derived from files_changed (e.g. 'engine services')"},
+          "cargo_package_flags": {"type": "array", "items": {"type": "string"}, "description": "Cargo -p flags as individual tokens (e.g. [\"-p\", \"engine\", \"-p\", \"services\"])"},
+          "files_changed_space": {"type": "string", "description": "Space-separated file paths for CLI tools (e.g. 'crates/engine/src/process.rs crates/services/src/foo.rs')"},
+          "summary": {"type": "string"},
+          "requirement_status": {
+            "type": "array",
+            "description": "Structured confirmation for EVERY requirement from the brief",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirement_id": {"type": "string", "description": "e.g. R1, R2"},
+                "status": {"type": "string", "enum": ["implemented", "not_implemented", "not_applicable"]},
+                "evidence": {"type": "string", "description": "Specific file:line where this is satisfied"},
+                "confidence": {"type": "integer", "minimum": 1, "maximum": 10},
+                "confidence_rationale": {"type": "string", "description": "Why this confidence level — what did you verify?"}
+              },
+              "required": ["requirement_id", "status", "evidence", "confidence", "confidence_rationale"]
+            }
+          }
+        },
+        "required": ["files_changed", "crates_affected", "cargo_package_flags", "files_changed_space", "summary", "requirement_status"]
+      }
+    prompt: |
+      Implement the following request. Make actual file changes.
+
+      Request: {input.brief}
+
+      Plan: {Plan.response}
+
+      Relevant Context: {Scout.response}
+
+      After implementing, you MUST provide structured confirmation for EVERY numbered requirement (R1, R2, etc.) from the brief. For each one:
+      - status: did you implement it?
+      - evidence: specific file:line
+      - confidence: 1-10
+      - confidence_rationale: WHY that confidence level
+
+      Also provide:
+      - crates_affected: space-separated crate names (e.g. "engine services")
+      - cargo_package_flags: the -p flags for cargo as an array of individual tokens (e.g. ["-p", "engine", "-p", "services"])
+      - files_changed_space: space-separated file paths (e.g. "crates/engine/src/process.rs crates/services/src/foo.rs")
+
+      Any requirement marked not_implemented must have a rationale. You may not defer work.
+    routes:
+      success: AST Scan
+      failure: Done
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SCOPED AST SCAN — only scan changed files, output counts not full findings
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - name: AST Scan
+    kind: execute
+    command: ast-grep scan {Implement.files_changed_space} --json 2>/dev/null || echo '[]'
+    parser: ast-grep
+    extract:
+      - finding_count
+      - warning_count
+      - hint_count
+    routes:
+      success: Check Build
+      failure: Check Build
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # SCOPED BUILD + TEST — target affected crates only
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - name: Check Build
+    kind: execute
+    command: cargo check --message-format=json -q {Implement.cargo_package_flags}
+    parser: rust-diagnostics
+    extract:
+      - error_count
+      - warning_count
+    routes:
+      success: Run Tests
+      failure: Fix Build Errors
+
+  - name: Fix Build Errors
+    kind: action
+    target: function
+    profile: developer
+    prompt: |
+      Build failed. Fix compilation errors only.
+
+      Errors: {Check Build.error_count}
+      Diagnostics: {Check Build.diagnostics}
+    routes:
+      success: Check Build
+    escalation:
+      success[3]: Done
+
+  - name: Run Tests
+    kind: execute
+    command: cargo test {Implement.cargo_package_flags}
+    parser: rust-test-results
+    extract:
+      - passed
+      - failed
+      - failures
+    routes:
+      success: Criterion Review
+      failure: Fix Test Failures
+
+  - name: Fix Test Failures
+    kind: action
+    target: function
+    profile: developer
+    prompt: |
+      Tests failed. Fix them.
+
+      Failed: {Run Tests.failed}
+      Failures: {Run Tests.failures}
+    routes:
+      success: Run Tests
+    escalation:
+      success[3]: Done
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # CRITERION REVIEW — lean prompt, no full Scout/Plan re-send,
+  # AST findings as counts only (reviewer can inspect files directly)
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - name: Criterion Review
+    kind: action
+    target: function
+    profile: criterion-reviewer
+    output_schema: |
+      {
+        "type": "object",
+        "properties": {
+          "requirement_verdicts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirement_id": {"type": "string"},
+                "requirement_text": {"type": "string"},
+                "developer_claimed": {"type": "string", "enum": ["implemented", "not_implemented", "not_applicable"]},
+                "developer_evidence": {"type": "string"},
+                "developer_confidence": {"type": "integer"},
+                "reviewer_verdict": {"type": "string", "enum": ["confirmed", "disputed", "unable_to_verify"]},
+                "reviewer_evidence": {"type": "string"},
+                "reviewer_confidence": {"type": "integer", "minimum": 1, "maximum": 10},
+                "reviewer_confidence_rationale": {"type": "string"}
+              },
+              "required": ["requirement_id", "requirement_text", "developer_claimed", "reviewer_verdict", "reviewer_evidence", "reviewer_confidence", "reviewer_confidence_rationale"]
+            }
+          },
+          "silent_failures_found": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "location": {"type": "string"},
+                "description": {"type": "string"}
+              },
+              "required": ["location", "description"]
+            }
+          },
+          "incomplete_work": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirement_id": {"type": "string"},
+                "what_was_asked": {"type": "string"},
+                "what_is_missing": {"type": "string"}
+              },
+              "required": ["requirement_id", "what_was_asked", "what_is_missing"]
+            }
+          },
+          "requirements_confirmed": {"type": "integer"},
+          "requirements_disputed": {"type": "integer"},
+          "requirements_total": {"type": "integer"},
+          "blockers": {"type": "array", "items": {"type": "string"}},
+          "pass": {"type": "boolean"},
+          "summary": {"type": "string"},
+          "commit_message": {"type": "string"}
+        },
+        "required": ["requirement_verdicts", "silent_failures_found", "incomplete_work", "requirements_confirmed", "requirements_disputed", "requirements_total", "blockers", "pass", "summary", "commit_message"]
+      }
+    prompt: |
+      You are reviewing an implementation against numbered requirements.
+
+      The code has passed compilation and tests. Do NOT re-run cargo commands.
+
+      AST SCAN: {AST Scan.finding_count} structural findings ({AST Scan.warning_count} warnings, {AST Scan.hint_count} hints) in the changed files.
+      If finding_count > 0, inspect the changed files for silent failures (.ok() discards, if-let-Ok without else, unwrap_or_default).
+
+      Files changed: {Implement.files_changed}
+      Crates affected: {Implement.crates_affected}
+
+      The developer provided structured confirmation for each requirement:
+      {Implement.requirement_status}
+
+      For each requirement:
+      1. Read the requirement text from the brief
+      2. Read the developer's claim and evidence
+      3. Go to the file:line — does the code satisfy the requirement?
+      4. Verdict: confirmed / disputed / unable_to_verify
+      5. Your confidence (1-10) with rationale
+
+      Also check for:
+      - Silent failures: error messages going to console instead of UI, fallbacks that silently substitute different behavior
+      - Incomplete work: stopping halfway, TODO markers
+
+      Brief: {input.brief}
+
+      Build: {Check Build.error_count} errors
+      Tests: {Run Tests.failed} failures
+
+      Pass = true ONLY if zero disputed, zero silent failures in new code, zero incomplete work.
+    routes:
+      success: Compute Verdict
+      failure: Done
+
+  - name: Compute Verdict
+    kind: evaluate
+    mode: check
+    criteria: |
+      {Criterion Review.pass} == true
+    routes:
+      success: Done
+      failure: Remediate
+
+  - name: Remediate
+    kind: action
+    target: function
+    profile: developer
+    output_schema: |
+      {
+        "type": "object",
+        "properties": {
+          "fixes_applied": {"type": "array", "items": {"type": "string"}},
+          "summary": {"type": "string"},
+          "requirement_status": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirement_id": {"type": "string"},
+                "status": {"type": "string", "enum": ["fixed", "already_passing", "unable_to_fix"]},
+                "evidence": {"type": "string"},
+                "confidence": {"type": "integer", "minimum": 1, "maximum": 10},
+                "confidence_rationale": {"type": "string"}
+              },
+              "required": ["requirement_id", "status", "evidence", "confidence", "confidence_rationale"]
+            }
+          }
+        },
+        "required": ["fixes_applied", "summary", "requirement_status"]
+      }
+    prompt: |
+      The criterion review found issues. Fix them.
+
+      Disputed requirements:
+      {Criterion Review.requirement_verdicts}
+
+      Silent failures:
+      {Criterion Review.silent_failures_found}
+
+      Incomplete work:
+      {Criterion Review.incomplete_work}
+
+      Fix every issue. Provide structured confirmation for each fix with evidence and confidence rationale.
+    routes:
+      success: Check Build
+      failure: Done
+    escalation:
+      success[2]: Done
+
+  - name: Done
+    kind: end

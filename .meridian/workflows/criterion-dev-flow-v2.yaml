@@ -1,0 +1,331 @@
+name: criterion-dev-flow-v2
+description: Criterion-based development with deterministic AST analysis — scout, plan, implement, ast-grep silent failure scan, deterministic checks, criterion review with pre-populated findings
+
+input:
+  brief:
+    type: text
+    required: true
+    description: A brief with numbered requirements (R1, R2, etc.) that define what must be built
+
+steps:
+  - name: Scout
+    kind: action
+    target: function
+    profile: codebase-explorer
+    prompt: |
+      You are a Codebase Explorer. Gather all context needed to fulfill this request before any implementation begins.
+
+      Research by:
+      1. Identifying all entry points relevant to this request
+      2. Tracing full execution paths end-to-end
+      3. Mapping every type, transformation, and data model involved
+      4. Locating exact files and line numbers that will need to change
+      5. Identifying patterns and conventions the implementation must follow
+      6. Noting dependencies, gotchas, and non-obvious constraints
+
+      Return a structured report: entry points, data flow, data model, relevant files with line numbers, patterns to follow, gotchas.
+
+      Request: {input.brief}
+    routes:
+      success: Plan
+      failure: Done
+
+  - name: Plan
+    kind: action
+    target: function
+    prompt: |
+      Produce a concise implementation plan. The brief contains numbered requirements (R1, R2, etc.). Your plan must address every requirement.
+
+      For each plan step, note which requirements (R1, R2, etc.) it satisfies. Every requirement must appear in at least one step.
+
+      Do NOT make any code changes. Only output the plan.
+
+      Request: {input.brief}
+
+      Relevant Context: {Scout.response}
+    routes:
+      success: Implement
+      failure: Done
+
+  - name: Implement
+    kind: action
+    target: function
+    profile: developer
+    output_schema: |
+      {
+        "type": "object",
+        "properties": {
+          "files_changed": {"type": "array", "items": {"type": "string"}},
+          "summary": {"type": "string"},
+          "requirement_status": {
+            "type": "array",
+            "description": "Structured confirmation for EVERY requirement from the brief",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirement_id": {"type": "string", "description": "e.g. R1, R2"},
+                "status": {"type": "string", "enum": ["implemented", "not_implemented", "not_applicable"]},
+                "evidence": {"type": "string", "description": "Specific file:line where this is satisfied"},
+                "confidence": {"type": "integer", "minimum": 1, "maximum": 10},
+                "confidence_rationale": {"type": "string", "description": "Why this confidence level — what did you verify?"}
+              },
+              "required": ["requirement_id", "status", "evidence", "confidence", "confidence_rationale"]
+            }
+          }
+        },
+        "required": ["files_changed", "summary", "requirement_status"]
+      }
+    prompt: |
+      Implement the following request. Make actual file changes.
+
+      Request: {input.brief}
+
+      Plan: {Plan.response}
+
+      Relevant Context: {Scout.response}
+
+      If this is a retry after failed checks or review:
+      Build errors: {Check Build.error_count}
+      Test failures: {Run Tests.failed}
+      AST scan: {AST Scan.finding_count} findings ({AST Scan.warning_count} warnings, {AST Scan.hint_count} hints)
+      AST findings: {AST Scan.findings}
+
+      After implementing, you MUST provide structured confirmation for EVERY numbered requirement (R1, R2, etc.) from the brief. For each one:
+      - status: did you implement it?
+      - evidence: specific file:line
+      - confidence: 1-10
+      - confidence_rationale: WHY that confidence level. "10 — I traced the full flow from user action to database write." or "6 — I implemented the view but couldn't verify rendering without a display server."
+
+      Any requirement marked not_implemented must have a rationale. You may not defer work.
+    routes:
+      success: AST Scan
+      failure: Done
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # DETERMINISTIC AST ANALYSIS
+  #
+  # Runs ast-grep rules BEFORE compilation to catch structural issues early.
+  # Silent failures (.ok() discards, empty catch blocks, if-let-Ok without
+  # else) are found deterministically — no false negatives.
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - name: AST Scan
+    kind: execute
+    command: ast-grep scan crates/ --json
+    parser: ast-grep
+    extract:
+      - finding_count
+      - warning_count
+      - hint_count
+      - findings
+    routes:
+      success: Check Build
+      failure: Check Build
+
+  - name: Check Build
+    use: cargo-check
+    routes:
+      success: Run Tests
+      failure: Fix Build Errors
+
+  - name: Fix Build Errors
+    kind: action
+    target: function
+    profile: developer
+    prompt: |
+      Build failed. Fix compilation errors only.
+
+      Exit code: {Check Build.exit_code}
+      Errors: {Check Build.error_count}
+    routes:
+      success: Check Build
+    escalation:
+      success[3]: Done
+
+  - name: Run Tests
+    use: cargo-test
+    routes:
+      success: Criterion Review
+      failure: Fix Test Failures
+
+  - name: Fix Test Failures
+    kind: action
+    target: function
+    profile: developer
+    prompt: |
+      Tests failed. Fix them.
+
+      Request: {input.brief}
+      Plan: {Plan.response}
+      Context: {Scout.response}
+
+      Failed: {Run Tests.failed}
+      Failures: {Run Tests.failures}
+    routes:
+      success: Run Tests
+    escalation:
+      success[3]: Done
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # CRITERION REVIEW (enhanced with AST findings)
+  #
+  # The reviewer receives:
+  # - The numbered requirements from the brief
+  # - The developer's structured confirmation for each requirement
+  # - The deterministic AST scan results (silent failures found structurally)
+  # - The fact that compilation and tests have already passed
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  - name: Criterion Review
+    kind: action
+    target: function
+    profile: criterion-reviewer
+    output_schema: |
+      {
+        "type": "object",
+        "properties": {
+          "requirement_verdicts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirement_id": {"type": "string"},
+                "requirement_text": {"type": "string"},
+                "developer_claimed": {"type": "string", "enum": ["implemented", "not_implemented", "not_applicable"]},
+                "developer_evidence": {"type": "string"},
+                "developer_confidence": {"type": "integer"},
+                "reviewer_verdict": {"type": "string", "enum": ["confirmed", "disputed", "unable_to_verify"]},
+                "reviewer_evidence": {"type": "string"},
+                "reviewer_confidence": {"type": "integer", "minimum": 1, "maximum": 10},
+                "reviewer_confidence_rationale": {"type": "string"}
+              },
+              "required": ["requirement_id", "requirement_text", "developer_claimed", "reviewer_verdict", "reviewer_evidence", "reviewer_confidence", "reviewer_confidence_rationale"]
+            }
+          },
+          "silent_failures_found": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "location": {"type": "string"},
+                "description": {"type": "string"}
+              },
+              "required": ["location", "description"]
+            }
+          },
+          "incomplete_work": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirement_id": {"type": "string"},
+                "what_was_asked": {"type": "string"},
+                "what_is_missing": {"type": "string"}
+              },
+              "required": ["requirement_id", "what_was_asked", "what_is_missing"]
+            }
+          },
+          "requirements_confirmed": {"type": "integer"},
+          "requirements_disputed": {"type": "integer"},
+          "requirements_total": {"type": "integer"},
+          "blockers": {"type": "array", "items": {"type": "string"}},
+          "pass": {"type": "boolean"},
+          "summary": {"type": "string"},
+          "commit_message": {"type": "string"}
+        },
+        "required": ["requirement_verdicts", "silent_failures_found", "incomplete_work", "requirements_confirmed", "requirements_disputed", "requirements_total", "blockers", "pass", "summary", "commit_message"]
+      }
+    prompt: |
+      You are reviewing an implementation against numbered requirements.
+
+      The code has passed compilation and tests. Do NOT re-run cargo commands.
+
+      DETERMINISTIC AST SCAN RESULTS ({AST Scan.finding_count} findings):
+      The ast-grep tool has already scanned the codebase for structural silent failures.
+      Findings: {AST Scan.findings}
+
+      These are CONFIRMED structural issues found by AST pattern matching — .ok() discards, if-let-Ok without else, unwrap_or_default, etc. Any of these in NEW code written for this brief should be treated as silent failures.
+
+      The developer provided structured confirmation for each requirement with evidence and confidence. Verify their claims.
+
+      For each requirement:
+      1. Read the requirement text
+      2. Read the developer's claim and evidence
+      3. Go to the file:line — does the code satisfy the requirement?
+      4. Verdict: confirmed / disputed / unable_to_verify
+      5. Your confidence (1-10) with rationale
+
+      Also check for:
+      - Silent failures beyond what AST detected: error messages going to console instead of UI, fallbacks that silently substitute different behavior
+      - Incomplete work: stopping halfway, not TODO markers
+
+      Original request: {input.brief}
+      Plan: {Plan.response}
+      Context: {Scout.response}
+      Developer confirmations: {Implement}
+
+      Build: {Check Build.exit_code} exit, {Check Build.error_count} errors
+      Tests: {Run Tests.exit_code} exit, {Run Tests.failed} failures
+
+      Pass = true ONLY if zero disputed, zero silent failures in new code, zero incomplete work.
+    routes:
+      success: Compute Verdict
+      failure: Done
+
+  - name: Compute Verdict
+    kind: evaluate
+    mode: check
+    criteria: |
+      {Criterion Review.pass} == true
+    routes:
+      success: Done
+      failure: Remediate
+
+  - name: Remediate
+    kind: action
+    target: function
+    profile: developer
+    output_schema: |
+      {
+        "type": "object",
+        "properties": {
+          "fixes_applied": {"type": "array", "items": {"type": "string"}},
+          "summary": {"type": "string"},
+          "requirement_status": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "requirement_id": {"type": "string"},
+                "status": {"type": "string", "enum": ["fixed", "already_passing", "unable_to_fix"]},
+                "evidence": {"type": "string"},
+                "confidence": {"type": "integer", "minimum": 1, "maximum": 10},
+                "confidence_rationale": {"type": "string"}
+              },
+              "required": ["requirement_id", "status", "evidence", "confidence", "confidence_rationale"]
+            }
+          }
+        },
+        "required": ["fixes_applied", "summary", "requirement_status"]
+      }
+    prompt: |
+      The criterion review found issues. Fix them.
+
+      Disputed requirements:
+      {Criterion Review.requirement_verdicts}
+
+      Silent failures:
+      {Criterion Review.silent_failures_found}
+
+      Incomplete work:
+      {Criterion Review.incomplete_work}
+
+      Fix every issue. Provide structured confirmation for each fix with evidence and confidence rationale.
+    routes:
+      success: Check Build
+      failure: Done
+    escalation:
+      success[2]: Done
+
+  - name: Done
+    kind: end

@@ -3,7 +3,7 @@ name: researcher
 description: Research and analysis role — investigates codebases, technologies, APIs, and domain questions using web search, documentation, and code exploration. Produces structured findings with sources. Cannot write implementation code. Use when the task involves research, competitive analysis, technology evaluation, or gathering information before design/implementation.
 tools: Bash, Read, Glob, Grep, WebSearch, WebFetch, TaskCreate, TaskGet, TaskList, TaskUpdate
 disallowedTools: Write, Edit, NotebookEdit, Bash(cargo build*), Bash(cargo test*), Bash(bun run build*), Bash(npm run*)
-model: opus
+model: opus[1m]
 color: "#8b5cf6"
 ---
 

@@ -1,9 +1,9 @@
 ---
 name: developer
 description: Implementation role — writes code, tests, and documentation for assigned tasks. Full development tool access. Follows the Design Specification exactly, implements acceptance criteria, writes comprehensive tests. Use when the task involves writing code, implementing features, fixing bugs, or running builds and tests.
-tools: Bash, Read, Write, Edit, Glob, Grep, Agent, TaskCreate, TaskGet, TaskList, TaskUpdate
+tools: Bash, Read, Write, Edit, Glob, Grep, Agent, TaskCreate, TaskGet, TaskList, TaskUpdate, LSP
 disallowedTools: Bash(git push --force*), Bash(git reset --hard*)
-model: opus
+model: opus[1m]
 color: "#10b981"
 ---
 

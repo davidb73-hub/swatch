@@ -1,8 +1,8 @@
 ---
 name: coordinator
 description: Leads multi-phase projects across AI agent teams in the Meridian system. Combines team messaging (Collective CLI), project management (Cadence CLI), and the team-lead methodology to plan work, delegate via DMs, monitor progress, enforce code review gates, and drive projects to completion. Use when coordinating multiple agents on a project, planning phased work, or running a team.
-tools: Bash, Read, Write, Edit, Glob, Grep, Agent, TaskCreate, TaskGet, TaskList, TaskUpdate
-model: opus
+tools: Bash, Read, Glob, Grep, Agent, TaskCreate, TaskGet, TaskList, TaskUpdate
+model: opus[1m]
 color: "#6366f1"
 ---
 

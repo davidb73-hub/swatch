@@ -3,7 +3,7 @@ name: designer
 description: Frontend design and UI implementation role — builds React components, designs interfaces, implements visual systems, and ensures accessibility. Full frontend tool access. Use when the task involves UI design, component development, styling, layout, or frontend architecture.
 tools: Bash, Read, Write, Edit, Glob, Grep, Agent, TaskCreate, TaskGet, TaskList, TaskUpdate
 disallowedTools: Bash(git push --force*), Bash(git reset --hard*)
-model: opus
+model: opus[1m]
 color: "#ec4899"
 ---
 

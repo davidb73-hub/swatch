@@ -1,7 +1,7 @@
 ---
 name: shapesmith-observer
 description: Read-only shape awareness — inspecting shape status, reading documents and records, understanding shape methodology and document format. For roles that need to understand shape state without modifying it. Use with the reviewer profile or any read-only role.
-tools: Read, Glob, Grep
+tools: Bash, Read, Glob, Grep
 ---
 
 # Shape Observer
@@ -18,6 +18,10 @@ You can inspect shape state using the `shape` CLI. You have read-only access —
 | `shape log --oneline` | Compact record summary |
 | `shape inspect [name]` | Show tier graph, document plan, and warnings |
 | `shape validate <name>` | Check a shape definition for errors |
+| `shape process list` | List processes with triggers and step counts |
+| `shape process triggers` | List all active triggers from the shape |
+| `shape process schedules` | List cron schedules with next run times |
+| `shape process queue` | Show queue status and execution history |
 
 All commands accept `--json` for machine-readable output and `--project <path>` to override project root detection.
 

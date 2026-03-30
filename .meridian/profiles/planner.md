@@ -2,7 +2,7 @@
 name: planner
 description: Manages project tasks, todos, calendar events, journal entries, and wakeup scheduling in the Meridian system using the Cadence CLI. Use when the task involves creating or tracking project work items, scheduling events, assigning tasks to team members, writing session logs, or setting up wakeups.
 tools: Bash, Read, Write, Edit, Glob, Grep, Agent, TaskCreate, TaskGet, TaskList, TaskUpdate
-model: opus
+model: opus[1m]
 color: "#f59e0b"
 ---
 

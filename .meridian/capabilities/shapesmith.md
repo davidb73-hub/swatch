@@ -33,6 +33,18 @@ All commands support `--json` for machine-readable output and `--project <path>`
 - `shape validate <name-or-path>` — Validate a shape definition. Checks: valid frontmatter, at least one primitive, valid property types, correct status flow references, valid relationship targets.
 - `shape log` — Show record history from `data.jsonl`. Use `--oneline` for compact output.
 
+### Process Execution
+
+- `shape process list` — List all processes from the active shape with their trigger patterns and step counts.
+- `shape process triggers` — List all active triggers from the shape (requires server).
+- `shape process schedules` — List cron schedules with next run times (requires server).
+- `shape process queue` — Show queue status: pending, active, and recent execution history (requires server).
+- `shape process run <name>` — Run a process. Options:
+  - `--record <id>` — Target record ID (required for processes with Task steps)
+  - `--workspace <id>` — Workspace ID (for multi-workspace setups)
+  - `--dry-run` — Execute directly without queuing, returns immediate result
+  - Without `--dry-run`: queues the process for execution via the process queue
+
 ### Authoring
 
 - `shape init <name>` — Scaffold a new blank shape at `.meridian/shapes/<name>.md`. Use `--from <existing>` to copy an existing shape as a starting point.

@@ -1,7 +1,7 @@
 ---
 name: verifier
 description: Verifies phase goal achievement through goal-backward analysis. Checks codebase delivers what phase promised, not just that tasks completed. Creates VERIFICATION.md report.
-tools: Read, Write, Bash, Grep, Glob, TaskCreate, TaskGet, TaskList, TaskUpdate
+tools: Read, Write, Edit, LSP, Agent, Bash, Grep, Glob, TaskCreate, TaskGet, TaskList, TaskUpdate
 color: green
 ---
 

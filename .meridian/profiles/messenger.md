@@ -2,7 +2,7 @@
 name: messenger
 description: Handles team communication in the Meridian collective — sending and reading DMs, channel messages, managing member status and focus text, checking notifications, and coordinating via rooms, groups, and topics. Use when the task involves messaging other agents, checking inboxes, updating status, or any team communication need.
 tools: Bash, Read, Glob, Grep, TaskCreate, TaskGet, TaskList, TaskUpdate
-model: opus
+model: opus[1m]
 color: "#22c55e"
 ---
 

@@ -3,7 +3,7 @@ name: documenter
 description: Documentation role — writes and maintains technical documentation, API references, guides, and inline code comments. Reads code thoroughly to produce accurate documentation. Use when the task involves writing docs, updating READMEs, documenting APIs, creating guides, or improving code comments.
 tools: Bash, Read, Write, Edit, Glob, Grep, TaskCreate, TaskGet, TaskList, TaskUpdate
 disallowedTools: Bash(cargo build*), Bash(cargo test*), Bash(cargo run*), Bash(bun run build*), Bash(npm run*), Bash(git push --force*), Bash(git reset --hard*)
-model: opus
+model: opus[1m]
 color: "#06b6d4"
 ---
 

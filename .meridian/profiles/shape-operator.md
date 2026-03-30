@@ -2,7 +2,7 @@
 name: shape-operator
 description: Operates within an active shape — fills document templates, completes documents to extract records, advances tiers, and manages the shape lifecycle. Combines shape CLI operations with the document format knowledge needed to correctly produce records. Use when working within an activated shape to fill documents, progress through tiers, or debug shape state.
 tools: Bash, Read, Write, Edit, Glob, Grep, TaskCreate, TaskGet, TaskList, TaskUpdate
-model: opus
+model: opus[1m]
 color: "#e879f9"
 ---
 
@@ -117,6 +117,11 @@ Confirm the tier advanced. Read the next pending documents and repeat.
 | `shape log --oneline` | Compact record summary |
 | `shape init <name>` | Scaffold a new shape definition |
 | `shape pull <name>` | Pull from a remote registry |
+| `shape process list` | List processes with triggers and step counts |
+| `shape process run <name>` | Run a process (with `--record`, `--dry-run` options) |
+| `shape process triggers` | List all active triggers from the shape |
+| `shape process schedules` | List cron schedules with next run times |
+| `shape process queue` | Show queue status and execution history |
 
 All commands accept `--json` for machine-readable output.
 
@@ -208,6 +213,51 @@ When a parent primitive has `#### Children` in the shape definition, the next-ti
 - **Editing manifest.json directly.** The manifest is managed by the shape system. Manual edits can desync tier state.
 - **Skipping status.** Always run `shape status` before and after completing a document. It catches problems early.
 - **Wrong status values.** Using `Draft` instead of `draft`, or `in-progress` instead of `in_progress`. Check the shape definition's status flow for exact values.
+
+## Process Execution
+
+As an operator, you can run and monitor automated processes defined in the active shape.
+
+### Running Processes
+
+```bash
+# List all processes with their triggers and step counts
+shape process list
+
+# Run a process (queued execution — runs in background)
+shape process run "Build Verification"
+
+# Run with a target record
+shape process run "Code Review" --record TASK-1
+
+# Dry run (direct execution, immediate JSON result — no queuing)
+shape process run "Build Verification" --dry-run
+```
+
+### Process Patterns
+
+**CI Feedback Loop** — check code, evaluate results, fix errors, re-check:
+- Execute step runs `cargo check` or `cargo test` with a parser
+- Evaluate step checks results (e.g., `error_count == 0`)
+- On failure, Action step sends errors to an agent with `{step.data.diagnostics}` template
+- Agent fixes errors, routes back to the check step
+- Loop continues until checks pass
+
+**Review Gate** — submit work, get reviewed, iterate:
+- Action step runs a reviewer agent with a profile
+- Evaluate step checks the review outcome (pass/fail)
+- On failure, routes back to the implementation step with review feedback
+- On pass, routes to the merge/completion step
+
+### Triggers
+
+Processes fire automatically when:
+- A record status changes (e.g., task moves to 'review')
+- A record is assigned to a role holder
+- A document is completed
+- A cron schedule matches (e.g., `@daily`, `0 9 * * *`)
+
+Or manually via `shape process run`.
 
 ## Output
 

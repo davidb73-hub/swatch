@@ -3,7 +3,7 @@ name: reviewer
 description: Code review role — reads code thoroughly, searches the codebase, runs tests to verify correctness and spec conformance. Cannot write or edit code. Provides feedback through messaging. Use when the task involves reviewing implementations, verifying test coverage, checking spec conformance, or evaluating code quality.
 tools: Read, Glob, Grep, Bash, Agent, TaskCreate, TaskGet, TaskList, TaskUpdate
 disallowedTools: Bash(cargo build*), Bash(bun run build*), Bash(npm run*)
-model: opus
+model: opus[1m]
 color: "#f97316"
 ---
 
