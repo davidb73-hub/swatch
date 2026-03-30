@@ -121,6 +121,7 @@ The token system supports light and dark themes. Light mode tokens are in `:root
 | `biome.json` | Biome linting and formatting config |
 | `knip.json` | Unused code detection config |
 | `.pre-commit-config.yaml` | Git hook definitions for prek |
+| `.claude/settings.json` | Claude Code settings for Meridian integration — safe to delete if you're not using Meridian |
 
 ## Scripts
 
