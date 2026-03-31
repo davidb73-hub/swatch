@@ -1,8 +1,28 @@
+import { useState } from "react";
+import type { ConceptKey } from "./components/concept-tree";
+import { ConceptTree } from "./components/concept-tree";
+import ConceptA from "./concepts/concept-a";
+import ConceptB from "./concepts/concept-b";
+import ConceptC from "./concepts/concept-c";
+
+const CONCEPTS: Record<ConceptKey, React.ComponentType> = {
+	a: ConceptA,
+	b: ConceptB,
+	c: ConceptC,
+};
+
 function App() {
+	const [concept, setConcept] = useState<ConceptKey>("a");
+	const Component = CONCEPTS[concept];
+
 	return (
-		<div className="flex min-h-screen items-center justify-center bg-background text-foreground">
-			<h1 className="text-4xl font-bold">Swatch</h1>
-		</div>
+		<>
+			<ConceptTree
+				selected={concept}
+				onSelect={(key) => setConcept(key as ConceptKey)}
+			/>
+			{Component && <Component />}
+		</>
 	);
 }
 
