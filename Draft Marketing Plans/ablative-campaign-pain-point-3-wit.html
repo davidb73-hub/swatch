@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ablative — Campaign Review: Pain Point 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --frost:   #F0F4F7;
+    --mist:    #D6E4EE;
+    --sky:     #7AAFC7;
+    --depth:   #2563A8;
+    --abyss:   #0E2233;
+    --signal:  #00C8A0;
+    --signal-dark: #003D30;
+    --ice:     #E8F0F7;
+    --slate:   #5A7D94;
+    --offwhite:#F5F7FA;
+    --footer:  #060e14;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--abyss);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(240,244,247,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--mist);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-wordmark {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--abyss);
+    text-decoration: none;
+  }
+  .nav-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--abyss);
+    padding: 96px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(118,175,199,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(118,175,199,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(37,99,168,0.28) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0s;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: var(--signal);
+    flex-shrink: 0;
+  }
+  .hero-headline {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 1.1;
+    color: var(--frost);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--sky);
+  }
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--sky);
+    max-width: 600px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+    line-height: 1.65;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.35s;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.07);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 16px 22px;
+  }
+  .hero-stat-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 32px;
+    color: var(--signal);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: rgba(214,228,238,0.6);
+    margin-top: 6px;
+    max-width: 130px;
+    line-height: 1.4;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RUNNING JOKE COUNTER ── */
+  .counter-band {
+    background: var(--depth);
+    padding: 0 5%;
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+    position: sticky;
+    top: 60px;
+    z-index: 90;
+  }
+  .counter-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 46px;
+    overflow: hidden;
+  }
+  .counter-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(214,228,238,0.5);
+    white-space: nowrap;
+    padding-right: 18px;
+    border-right: 0.5px solid rgba(255,255,255,0.12);
+    margin-right: 18px;
+    flex-shrink: 0;
+  }
+  .counter-scroll {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    animation: scrollTicker 28s linear infinite;
+    white-space: nowrap;
+  }
+  .counter-scroll:hover { animation-play-state: paused; }
+  .counter-item {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(214,228,238,0.75);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .counter-item::after {
+    content: '·';
+    color: rgba(214,228,238,0.2);
+    margin-left: 2px;
+  }
+  .counter-unchanged {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--signal);
+    font-size: 13px;
+  }
+  @keyframes scrollTicker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── BRIEF BAND ── */
+  .brief-band {
+    background: var(--ice);
+    padding: 48px 5%;
+    border-bottom: 0.5px solid var(--mist);
+  }
+  .brief-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  .brief-item-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--depth);
+    margin-bottom: 8px;
+  }
+  .brief-item-value {
+    font-size: 15px;
+    color: var(--abyss);
+    line-height: 1.6;
+  }
+
+  /* ── ARC BAND ── */
+  .arc-band {
+    background: var(--depth);
+    padding: 56px 5%;
+  }
+  .arc-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .arc-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-bottom: 20px;
+    opacity: 0.7;
+  }
+  .arc-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--frost);
+    line-height: 1.4;
+  }
+
+  /* ── POSTS ── */
+  .posts-section {
+    padding: 80px 5%;
+    background: var(--offwhite);
+  }
+  .posts-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 48px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: var(--signal);
+    flex-shrink: 0;
+  }
+
+  .post-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    gap: 28px;
+  }
+
+  .post-card {
+    border: 0.5px solid var(--mist);
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+  }
+  .post-header {
+    background: var(--abyss);
+    padding: 32px 36px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .post-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(118,175,199,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(118,175,199,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .post-meta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .post-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+  .post-day {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(214,228,238,0.45);
+  }
+  .post-persona {
+    position: relative;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sky);
+    background: rgba(122,175,199,0.12);
+    border: 0.5px solid rgba(122,175,199,0.25);
+    border-radius: 20px;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+  }
+  .post-headline {
+    position: relative;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(22px, 2.5vw, 28px);
+    line-height: 1.2;
+    color: var(--frost);
+  }
+  .post-headline em {
+    font-style: italic;
+    color: var(--sky);
+  }
+  .post-stats {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .post-stat {
+    background: rgba(255,255,255,0.07);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 12px 16px;
+  }
+  .post-stat-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 26px;
+    color: var(--signal);
+    line-height: 1;
+  }
+  .post-stat-label {
+    font-size: 11px;
+    color: rgba(214,228,238,0.55);
+    margin-top: 4px;
+    max-width: 110px;
+    line-height: 1.4;
+  }
+
+  .post-body {
+    padding: 28px 36px 24px;
+    background: white;
+  }
+  .post-body p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--abyss);
+    margin-bottom: 12px;
+  }
+  .post-body p:last-of-type { margin-bottom: 0; }
+  .post-body p.unchanged-note {
+    font-size: 12px;
+    color: var(--slate);
+    font-style: italic;
+    border-left: 2px solid var(--signal);
+    padding-left: 12px;
+    margin-top: 14px;
+  }
+
+  .post-source {
+    padding: 12px 36px 16px;
+    border-top: 0.5px solid var(--mist);
+    font-size: 11px;
+    color: var(--slate);
+    letter-spacing: 0.03em;
+    background: white;
+  }
+
+  .post-footer {
+    padding: 14px 36px;
+    background: var(--frost);
+    border-top: 0.5px solid var(--mist);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .post-wordmark {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    color: var(--abyss);
+  }
+
+  .post-cta {
+    padding: 12px 36px;
+    background: var(--abyss);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .post-cta-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(214,228,238,0.4);
+  }
+  .post-cta-url {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal);
+  }
+
+  /* ── COMPLIANCE ── */
+  .compliance-section {
+    background: var(--abyss);
+    padding: 80px 5%;
+  }
+  .compliance-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .compliance-section .section-eyebrow { color: var(--signal); }
+  .compliance-section .section-eyebrow::before { background: var(--signal); }
+  .compliance-headline {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(24px, 3vw, 36px);
+    color: var(--frost);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .compliance-sub {
+    font-size: 15px;
+    color: var(--sky);
+    max-width: 620px;
+    margin-bottom: 36px;
+    line-height: 1.65;
+  }
+  .verdict-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,200,160,0.12);
+    border: 0.5px solid rgba(0,200,160,0.35);
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--signal);
+    margin-bottom: 36px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .verdict-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--signal);
+    flex-shrink: 0;
+  }
+
+  .compliance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .compliance-item {
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(255,255,255,0.09);
+    border-radius: 6px;
+    padding: 22px 24px;
+  }
+  .compliance-item-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 10px;
+  }
+  .compliance-item-text {
+    font-size: 13px;
+    color: rgba(240,244,247,0.7);
+    line-height: 1.65;
+  }
+
+  .notes-block {
+    margin-top: 32px;
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.08);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 6px 6px 0;
+    padding: 20px 24px;
+  }
+  .notes-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 10px;
+  }
+  .notes-text {
+    font-size: 13px;
+    color: rgba(240,244,247,0.65);
+    line-height: 1.7;
+  }
+  .notes-text li { margin-left: 16px; margin-bottom: 6px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--footer);
+    padding: 40px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-top: 0.5px solid rgba(90,125,148,0.2);
+  }
+  footer .wordmark {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    color: var(--frost);
+  }
+  footer .footer-meta {
+    font-size: 12px;
+    color: var(--slate);
+    text-align: right;
+    line-height: 1.6;
+  }
+  footer .footer-closer {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 13px;
+    color: rgba(122,175,199,0.5);
+    margin-top: 6px;
+  }
+
+  @media (max-width: 680px) {
+    .brief-inner { grid-template-columns: 1fr; gap: 24px; }
+    .post-grid { grid-template-columns: 1fr; }
+    .compliance-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-wordmark" href="#">ablative</a>
+  <span class="nav-label">Campaign review — pain point 3</span>
+</nav>
+
+<!-- RUNNING JOKE: THINGS UNCHANGED SINCE THE PILOT BEGAN TICKER -->
+<div class="counter-band">
+  <div class="counter-inner">
+    <span class="counter-label">Unchanged since pilot launch</span>
+    <div class="counter-scroll">
+      <span class="counter-item">The org chart <span class="counter-unchanged">still unchanged</span></span>
+      <span class="counter-item">The approval workflow <span class="counter-unchanged">still unchanged</span></span>
+      <span class="counter-item">The decision rights <span class="counter-unchanged">still unchanged</span></span>
+      <span class="counter-item">The AI budget justification <span class="counter-unchanged">still a guess</span></span>
+      <span class="counter-item">The pilot status <span class="counter-unchanged">still "ongoing"</span></span>
+      <span class="counter-item">The operating model <span class="counter-unchanged">still 2019</span></span>
+      <span class="counter-item">The org chart <span class="counter-unchanged">still unchanged</span></span>
+      <span class="counter-item">The approval workflow <span class="counter-unchanged">still unchanged</span></span>
+      <span class="counter-item">The decision rights <span class="counter-unchanged">still unchanged</span></span>
+      <span class="counter-item">The AI budget justification <span class="counter-unchanged">still a guess</span></span>
+      <span class="counter-item">The pilot status <span class="counter-unchanged">still "ongoing"</span></span>
+      <span class="counter-item">The operating model <span class="counter-unchanged">still 2019</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">LinkedIn campaign · Phase 1 · Week 1–2</p>
+    <h1 class="hero-headline">The tools have changed.<br><em>Everything else hasn't.</em></h1>
+    <p class="hero-sub">Your organisation has been running AI pilots since approximately the last time anyone reviewed the org chart. This campaign addresses that situation with evidence, precision, and the weary patience of someone who has seen the 2025 McKinsey data and would very much like you to read it too.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">6%</div>
+        <div class="hero-stat-label">of orgs redesigned how they work — McKinsey 2025</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">94%</div>
+        <div class="hero-stat-label">did not. The org chart remains, as ever, inviolable.</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">28%</div>
+        <div class="hero-stat-label">AU orgs with ≥40% of pilots in production — Deloitte AU 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAIGN BRIEF -->
+<section class="brief-band">
+  <div class="brief-inner">
+    <div>
+      <div class="brief-item-label">GTM phase</div>
+      <div class="brief-item-value">Phase 1 — Signal &amp; Credibility<br>Days 1–30. No conversion pressure.<br><em style="font-size:13px;color:var(--slate);">Unlike the org chart, which has had plenty of pressure and remained entirely unmoved.</em></div>
+    </div>
+    <div>
+      <div class="brief-item-label">Target personas</div>
+      <div class="brief-item-value">COO · CFO · CIO · CEO<br>Australian mid-market organisations whose AI pilots are, at this moment, succeeding magnificently in controlled conditions.</div>
+    </div>
+    <div>
+      <div class="brief-item-label">Evidence standard</div>
+      <div class="brief-item-value">Tier 1 sources: McKinsey, Deloitte AU, RBA. All 2025–2026. The data is, regrettably, quite clear.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ARC BAND -->
+<section class="arc-band">
+  <div class="arc-inner">
+    <p class="arc-eyebrow">Weekly narrative arc</p>
+    <p class="arc-text">"AI bolted onto an unchanged structure delivers marginal and temporary gains — from naming the pattern, to quantifying the gap, to identifying the structural mechanism, to posing the diagnostic question to which every reader already knows the answer and would prefer not to."</p>
+  </div>
+</section>
+
+<!-- POSTS -->
+<section class="posts-section">
+  <div class="posts-inner">
+    <p class="section-eyebrow">Content series</p>
+    <div class="post-grid">
+
+      <!-- POST 1 -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-meta">
+            <span class="post-eyebrow">Post 1</span>
+            <span class="post-day">Monday</span>
+          </div>
+          <div class="post-persona">COO</div>
+          <h2 class="post-headline">88% bought.<br>6% <em>redesigned.</em><br>That gap is the problem.</h2>
+          <div class="post-stats">
+            <div class="post-stat">
+              <div class="post-stat-num">88%</div>
+              <div class="post-stat-label">bought AI tools</div>
+            </div>
+            <div class="post-stat">
+              <div class="post-stat-num">33%</div>
+              <div class="post-stat-label">built agents</div>
+            </div>
+            <div class="post-stat">
+              <div class="post-stat-num">6%</div>
+              <div class="post-stat-label">redesigned how they work</div>
+            </div>
+          </div>
+        </div>
+        <div class="post-body">
+          <p>That gap — between buying and redesigning — is where most Australian AI investment disappears.</p>
+          <p>The tools work. The pilots succeed. The efficiency numbers are real. But task-level speed improvements do not change the structure underneath them. The org chart is the same. The decision rights are the same. The workflows route through the same approval layers they always have.</p>
+          <p>What organisations have is faster inputs into an unchanged system.</p>
+          <p>McKinsey's 2025 State of AI puts a number on the pattern: 88% bought, 6% redesigned. The 94% in between are not failing at AI. They are succeeding at a much smaller version of it than they think.</p>
+          <p>The ceiling on task-level AI efficiency is not a technology problem. It is a structural one.</p>
+          <p class="unchanged-note">Things unchanged since this organisation's AI pilot began: the org chart, the approval workflow, the decision rights, and the coffee machine on level three, which has been described as "being looked at" since February.</p>
+        </div>
+        <div class="post-source">McKinsey State of AI 2025</div>
+        <div class="post-footer">
+          <span class="post-wordmark">ablative</span>
+          <span style="font-size:11px;color:var(--slate);letter-spacing:0.08em;text-transform:uppercase;">No CTA · insight post</span>
+        </div>
+      </div>
+
+      <!-- POST 2 -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-meta">
+            <span class="post-eyebrow">Post 2</span>
+            <span class="post-day">Tuesday</span>
+          </div>
+          <div class="post-persona">CFO</div>
+          <h2 class="post-headline">Australia is producing <em>half</em> the transformation outcomes at comparable investment.</h2>
+          <div class="post-stats">
+            <div class="post-stat">
+              <div class="post-stat-num">12%</div>
+              <div class="post-stat-label">AU: AI transforming their business</div>
+            </div>
+            <div class="post-stat">
+              <div class="post-stat-num">25%</div>
+              <div class="post-stat-label">global rate — same investment level</div>
+            </div>
+          </div>
+        </div>
+        <div class="post-body">
+          <p>This is not a budget gap. Australian investment intent is comparable to global peers. It is an execution gap — and the data points toward a structural explanation.</p>
+          <p>Organisations that report genuine transformation have not just deployed AI tools. They have changed how decisions get made, how work gets owned, and which roles exist. That is a different category of change from implementing a copilot or automating a report.</p>
+          <p>The CFO question worth asking is not "what did we spend on AI?" It is "what structural change did that spending produce?"</p>
+          <p>If the answer is "we are faster at some things we were already doing," that is an accurate result.</p>
+          <p>It is not a transformation.</p>
+          <p class="unchanged-note">The org chart, for reference, has now been unchanged for longer than the AI program has existed. This is, in the truest sense of the word, a coincidence that explains everything.</p>
+        </div>
+        <div class="post-source">Deloitte Australia, State of AI in the Enterprise, Feb 2026</div>
+        <div class="post-footer">
+          <span class="post-wordmark">ablative</span>
+          <span style="font-size:11px;color:var(--slate);letter-spacing:0.08em;text-transform:uppercase;">No CTA · contrarian position</span>
+        </div>
+      </div>
+
+      <!-- POST 3 -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-meta">
+            <span class="post-eyebrow">Post 3</span>
+            <span class="post-day">Thursday</span>
+          </div>
+          <div class="post-persona">CIO / COO</div>
+          <h2 class="post-headline">AI tools do not change<br><em>three things.</em></h2>
+        </div>
+        <div class="post-body">
+          <p>The org chart. The decision rights. The workflow ownership.</p>
+          <p>These are the variables that determine whether AI scales across an organisation or stays useful to a handful of people who found it themselves.</p>
+          <p>Most AI programs treat these as fixed. The technology is the variable; the structure is the constant. The result is improvement in specific tasks, stagnation at the level of the system.</p>
+          <p>The Reserve Bank of Australia described the current state of Australian AI adoption as "relatively piecemeal" and "employee-led." That is a structural description, not a technology one. It means the gains are real but localised — and localised gains do not compound.</p>
+          <p>An AI program that leaves the org chart untouched is not a transformation program. It is an optimisation program.</p>
+          <p>Both are legitimate. They are not the same thing.</p>
+          <p class="unchanged-note">We note, with the composure of people who have seen this pattern forty-seven times, that the org chart in question was last updated when the previous CIO left under circumstances nobody has fully explained.</p>
+        </div>
+        <div class="post-source">RBA Bulletin, Nov 2025 · McKinsey State of AI 2025</div>
+        <div class="post-footer">
+          <span class="post-wordmark">ablative</span>
+          <span style="font-size:11px;color:var(--slate);letter-spacing:0.08em;text-transform:uppercase;">No CTA · insight post</span>
+        </div>
+      </div>
+
+      <!-- POST 4 -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-meta">
+            <span class="post-eyebrow">Post 4</span>
+            <span class="post-day">Friday</span>
+          </div>
+          <div class="post-persona">COO / CEO</div>
+          <h2 class="post-headline">Has your organisation <em>changed</em><br>to receive AI at scale?</h2>
+          <div class="post-stats">
+            <div class="post-stat">
+              <div class="post-stat-num">28%</div>
+              <div class="post-stat-label">AU orgs with ≥40% of pilots in production</div>
+            </div>
+          </div>
+        </div>
+        <div class="post-body">
+          <p>The most common explanation for stalled pilots is technical: data quality, integration complexity, tool limitations.</p>
+          <p>The more accurate explanation is structural. Pilots succeed in controlled conditions. They stall when they meet unchanged workflows, unclear ownership, and org structures that were not designed to absorb them.</p>
+          <p>The question that predicts scale is not "does this AI tool work?" It almost certainly does. The question is "has the organisation changed to receive it?"</p>
+          <p>That is what a readiness assessment answers. Not whether you have the right tools — whether your structure is capable of deploying them at scale.</p>
+          <p>If you are not sure which side of that line your organisation is on, that is the answer.</p>
+          <p class="unchanged-note">The org chart could not be reached for comment. It has been in a meeting since 2023 and is not expected to emerge.</p>
+        </div>
+        <div class="post-source">Deloitte Australia, State of AI in the Enterprise, Feb 2026</div>
+        <div class="post-footer">
+          <span class="post-wordmark">ablative</span>
+          <span style="font-size:11px;color:var(--slate);letter-spacing:0.08em;text-transform:uppercase;">CTA post · 1 of 4</span>
+        </div>
+        <div class="post-cta">
+          <span class="post-cta-label">Readiness assessment</span>
+          <span class="post-cta-url">ablative.com.au</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section class="compliance-section">
+  <div class="compliance-inner">
+    <p class="section-eyebrow">Reviewer assessment</p>
+    <h2 class="compliance-headline">Content compliance review</h2>
+    <p class="compliance-sub">The reviewer has read the posts. The reviewer has also, for professional reasons, read the McKinsey data. The reviewer would like it noted that both experiences were instructive, though one was considerably more depressing than the other.</p>
+    <div class="verdict-badge">Pass with notes</div>
+    <div class="compliance-grid">
+      <div class="compliance-item">
+        <div class="compliance-item-label">Evidence standard</div>
+        <div class="compliance-item-text">All substantive claims grounded in Tier 1 sources: McKinsey 2025, RBA Nov 2025, Deloitte AU Feb 2026. Evidence accurately represented, not overstated. The 6% figure is doing considerable structural work and is, unlike the org chart, correctly positioned.</div>
+      </div>
+      <div class="compliance-item">
+        <div class="compliance-item-label">Positioning integrity</div>
+        <div class="compliance-item-text">Consistent with capability-first, evidence-led positioning. No vendor or platform named. No prohibited language detected. The optimisation vs. transformation distinction is the sharpest claim in the series and has been earned by the preceding three posts, which is how it should work.</div>
+      </div>
+      <div class="compliance-item">
+        <div class="compliance-item-label">Uniqueness</div>
+        <div class="compliance-item-text">The three-variable structural mechanism is specific and not yet overused on LinkedIn, where the dominant narrative remains "have you considered change management," which is technically correct and completely useless.</div>
+      </div>
+      <div class="compliance-item">
+        <div class="compliance-item-label">Persona alignment</div>
+        <div class="compliance-item-text">Posts 1 &amp; 3: COO/CIO-coded. Post 2: CFO. Post 4: COO/CEO. The series addresses multiple buying personas without losing coherence, which is more than can be said for most AI transformation programs.</div>
+      </div>
+      <div class="compliance-item">
+        <div class="compliance-item-label">GTM phase alignment</div>
+        <div class="compliance-item-text">Posts 1–3: no CTA, insight-led. Post 4: single URL-only CTA. Ratio 3:1. Phase 1 compliant throughout. The campaign is, in every respect, better organised than the org structures it is describing.</div>
+      </div>
+      <div class="compliance-item">
+        <div class="compliance-item-label">Tone and credibility</div>
+        <div class="compliance-item-text">Calm confidence. No urgency theatre. No hype. The RBA citation in Post 3 is the highest-credibility anchor in the series and lands with the quiet authority of an institution that has also, quite clearly, had enough.</div>
+      </div>
+    </div>
+    <div class="notes-block">
+      <div class="notes-label">Notes before publication</div>
+      <div class="notes-text">
+        <ul>
+          <li>Post 2 — inferential claim addressed with qualifier: "the data points toward a structural explanation." Acceptable for publication. The reviewer notes this is the most honest sentence in the series and suggests leaving it exactly as it is.</li>
+          <li>Posts 1 and 3 share structural argument — manageable redundancy if posts run in close proximity. The org chart, by contrast, has been redundant since 2023 and nobody has mentioned it.</li>
+          <li>Post 4 closing line is the strongest in the series. Do not soften it. It is the one moment in the campaign where the copy says the quiet part at full volume, and it has earned that.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="wordmark">ablative</span>
+  <div class="footer-meta">
+    Scale AI. Not complexity.<br>
+    <span style="opacity:0.45;">Campaign review · Pain Point 3 · March 2026</span>
+    <div class="footer-closer">The org chart remains unchanged. It always does.</div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,723 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 .SFNS-Regular;\f1\fnil\fcharset0 .SFNS-Semibold;\f2\fnil\fcharset0 HelveticaNeue-Bold;
+}
+{\colortbl;\red255\green255\blue255;\red14\green14\blue14;}
+{\*\expandedcolortbl;;\cssrgb\c6700\c6700\c6700;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww24740\viewh15800\viewkind0
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f0\fs32 \cf2 Continuing from the Version 2.0 brief   and the Version 2.0 plan  :\
+\
+
+\f1\b\fs38 1. Overall Verdict
+\f0\b0\fs32 \
+\
+Version 2.0 is 
+\f2\b materially better than Version 1.0
+\f0\b0 , but it is 
+\f2\b still not fully commercially reliable as written
+\f0\b0 . The revisions are substantive in structure: the plan now has explicit funnel assumptions, an outbound engine, a competitor map, an evidence register, and a capacity model. The remaining structural weakness is that the plan still relies on 
+\f2\b unvalidated early-stage conversion assumptions
+\f0\b0 , especially for outbound and partner-sourced diagnostics, while simultaneously increasing operating complexity. In effect, Version 2.0 fixes the one-channel naivety of Version 1.0, but it now risks failing as a 
+\f2\b two-engine, six-step, founder-constrained system
+\f0\b0 .\
+\
+
+\f1\b\fs38 2. Which Fixes Worked
+\f0\b0\fs32 \
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	1.	
+\f2\b Revenue target not credible
+\f0\b0  \'97 
+\f2\b Partially Fixed
+\f0\b0 .\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 The base case is now more credible at $350K\'96$600K, but the stretch case still depends on aggressive diagnostic volume, conversion, and average deal value assumptions that are not validated.\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	2.	
+\f2\b LinkedIn-only acquisition
+\f0\b0  \'97 
+\f2\b Fixed
+\f0\b0 .\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 Outbound and partner development are now front-loaded from Day 1, which is a real structural improvement.\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	3.	
+\f2\b ARR label incorrect
+\f0\b0  \'97 
+\f2\b Fixed
+\f0\b0 .\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 Version 2.0 correctly relabels this as Month-12 annualised fee revenue, not contracted ARR.\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	4.	
+\f2\b Funnel maths unstated
+\f0\b0  \'97 
+\f2\b Partially Fixed
+\f0\b0 .\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 The maths is now explicit, but not all stages are modelled consistently, especially Board Briefing, network referrals, and the top end of monthly LinkedIn diagnostics.\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	5.	
+\f2\b Founder capacity unrealistic
+\f0\b0  \'97 
+\f2\b Partially Fixed
+\f0\b0 .\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 The plan now states a founder hour budget and hiring triggers, but its own table still breaches the 50-hour ceiling.\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	6.	
+\f2\b Phase gate metrics were activity proxies
+\f0\b0  \'97 
+\f2\b Partially Fixed
+\f0\b0 .\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 Commercial metrics were added, but the decision logic is still ambiguous and the \'93emergency outbound protocol\'94 is undefined.\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	7.	
+\f2\b Competitor landscape unaddressed
+\f0\b0  \'97 
+\f2\b Partially Fixed
+\f0\b0 .\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 Named competitors now exist, but the core differentiation claim is still partly unverified against the most relevant Tier 2 competitors.\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	8.	
+\f2\b Evidence provenance weak
+\f0\b0  \'97 
+\f2\b Partially Fixed
+\f0\b0 .\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 The evidence register is a real governance improvement, but the content plan still uses some caveated or enterprise-skewed statistics more freely than the register allows.\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	9.	
+\f2\b \'9390+ assessments\'94 claim
+\f0\b0  \'97 
+\f2\b Fixed, conditionally
+\f0\b0 .\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 The plan now flags IP/publication-rights risk explicitly. That is sufficient only if the claim is removed until rights are confirmed.\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs38 \cf2 3. Critical Findings
+\f0\b0\fs32 \
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f2\b \cf2 1) Funnel Maths
+\f0\b0 \
+
+\f2\b Finding:
+\f0\b0  The LinkedIn funnel is improved but not fully clean. At Month 6, 1,600 ICP followers \'d7 1.5\'962.5% engaged followers gives 24\'9640 engaged people; at 25\'9635% DM-to-snapshot conversion, that implies roughly 6\'9614 snapshots. So the stated 8\'9611 snapshots is defensible. But 8\'9611 snapshots converting through 35\'9645% application and 80\'9690% completion yields about 
+\f2\b 2.2\'964.5 diagnostics
+\f0\b0 , not the stated 
+\f2\b 3\'965
+\f0\b0 . The upper bound is still stretched.\
+
+\f2\b Underlying assumption:
+\f0\b0  The top and middle of the LinkedIn funnel will perform near the high end at the same time.\
+
+\f2\b Assessment:
+\f0\b0  Only partly defensible. The maths is better, but still slightly optimistic at the monthly diagnostic level.\
+
+\f2\b Severity:
+\f0\b0  
+\f2\b Significant
+\f0\b0 \
+\
+
+\f2\b 2) Outbound Program
+\f0\b0 \
+
+\f2\b Finding:
+\f0\b0  The plan assumes 
+\f2\b 15\'9625% outbound response / engaged-conversation rates
+\f0\b0  from 40\'9660 targeted contacts per month. That is aggressive for a new firm. Available benchmark evidence for true cold outreach is weak and mostly vendor-generated, but it generally points lower: cold email reply rates are often around 
+\f2\b 1\'965%
+\f0\b0 , with 
+\f2\b 5\'9610%
+\f0\b0  considered solid and double digits considered excellent or tightly targeted; RAIN\'92s research shows buyers will accept proactive meetings in principle, but that is not the same as replying to an unknown founder in Week 1. Meanwhile, 6sense reports buyers tend to fill much of their shortlist with vendors they already know, which works against a new unknown advisory firm.  \
+
+\f2\b Underlying assumption:
+\f0\b0  A new firm can produce near-best-in-class response rates immediately through personalised outbound.\
+
+\f2\b Assessment:
+\f0\b0  Not yet defensible. A more prudent early assumption is 
+\f2\b 5\'9610% response
+\f0\b0  in Quarter 1, improving only after credibility and message learning accumulate.\
+
+\f2\b Severity:
+\f0\b0  
+\f2\b Critical
+\f0\b0 \
+\
+
+\f2\b 3) Dual-Engine Logic
+\f0\b0 \
+
+\f2\b Finding:
+\f0\b0  The logic is directionally sound: thought leadership can help vendor evaluation and make hidden buyers more receptive to outreach. Edelman/LinkedIn report that 56% of buyers use thought leadership in vendor evaluation and 95% of hidden buyers say strong thought leadership makes them more receptive to outreach. But that research does not prove that a brand-new Australian boutique can build enough trust in the first 60 days to materially lift outbound conversion.  \
+
+\f2\b Underlying assumption:
+\f0\b0  LinkedIn will pre-warm outbound soon enough to matter in Quarter 1.\
+
+\f2\b Assessment:
+\f0\b0  Partly defensible in principle, weak in timing. Early revenue is still outbound-dependent.\
+
+\f2\b Severity:
+\f0\b0  
+\f2\b Significant
+\f0\b0 \
+\
+
+\f2\b 4) Board Briefing Addition
+\f0\b0 \
+
+\f2\b Finding:
+\f0\b0  The Board Briefing may reduce friction for governance-anxious buyers, but it is 
+\f2\b not actually modelled
+\f0\b0  in the funnel. The plan\'92s commercial arc includes Board Briefing, yet Section 4.6 still runs the quantified funnel from DM \uc0\u8594  Snapshot \u8594  Diagnostic \u8594  Paid engagement. That makes Board Briefing a strategic addition without conversion assumptions, capacity assumptions, or volume limits.\
+
+\f2\b Underlying assumption:
+\f0\b0  The Board Briefing helps conversion without materially slowing time-to-revenue or consuming founder capacity.\
+
+\f2\b Assessment:
+\f0\b0  Not defensible as written. It is a plausible offer, but an unmodelled one.\
+
+\f2\b Severity:
+\f0\b0  
+\f2\b Significant
+\f0\b0 \
+\
+
+\f2\b 5) Founder Capacity
+\f0\b0 \
+
+\f2\b Finding:
+\f0\b0  The plan states a 
+\f2\b 50-hour maximum
+\f0\b0 , yet the founder budget runs to 
+\f2\b 54 hours
+\f0\b0  in Months 7\'9612. It also states that if load rises, content is reduced first, then outbound, then partner meetings. That means the very activities feeding demand are the first to be cut when delivery rises. This is a built-in negative feedback loop.\
+
+\f2\b Underlying assumption:
+\f0\b0  Hiring triggers will fire before this constraint bites.\
+
+\f2\b Assessment:
+\f0\b0  Weak. The model is more explicit than Version 1.0, but still aspirational.\
+
+\f2\b Severity:
+\f0\b0  
+\f2\b Critical
+\f0\b0 \
+\
+
+\f2\b 6) Competitor Differentiation
+\f0\b0 \
+
+\f2\b Finding:
+\f0\b0  The competitor map is real progress, but the most important differentiation claims remain unresolved. The plan itself says IOTAi and AI Consulting Group require validation against Ablative\'92s core proposition, yet still states that no competitor combines governance, capability, workforce readiness, and a proprietary rubric in the same way. That is not validated differentiation; it is a hypothesis.\
+
+\f2\b Underlying assumption:
+\f0\b0  Unverified differentiation is sufficient to proceed.\
+
+\f2\b Assessment:
+\f0\b0  Not defensible for a go-to-market plan about to be executed.\
+
+\f2\b Severity:
+\f0\b0  
+\f2\b Significant
+\f0\b0 \
+\
+
+\f2\b 7) Revenue Scenario Calibration
+\f0\b0 \
+
+\f2\b Finding:
+\f0\b0  The base case of 
+\f2\b 65 diagnostics \'d7 25% conversion \'d7 $28K average engagement value = ~$455K
+\f0\b0  is plausible only if the firm lands a meaningful mix of implementation-level work in the second half. If 16 paid engagements average only $20K\'96$25K, Year 1 fee revenue lands closer to 
+\f2\b $320K\'96$400K
+\f0\b0 , which is only modestly above the stated minimum viable threshold. The stretch case requires a strong implementation mix much earlier than the firm\'92s proof base supports.\
+
+\f2\b Underlying assumption:
+\f0\b0  Average engagement value can rise fast once a few early clients are delivered.\
+
+\f2\b Assessment:
+\f0\b0  Partly defensible for the base case, not well defended for the stretch.\
+
+\f2\b Severity:
+\f0\b0  
+\f2\b Significant
+\f0\b0 \
+\
+
+\f2\b 8) Evidence Governance
+\f0\b0 \
+
+\f2\b Finding:
+\f0\b0  The evidence register is a genuine fix, but the governance discipline is not fully carried into the content plan. The Thomson Reuters \'9391%\'94 figure is marked effectively as internal/caveated, yet it still appears as a visible content pillar. Deloitte\'92s enterprise-skewed stats are meant to carry explicit qualifiers, but the calendar often uses them as clean market facts.\
+
+\f2\b Underlying assumption:
+\f0\b0  A caveat in the appendix is enough to govern content behaviour.\
+
+\f2\b Assessment:
+\f0\b0  Not defensible. Governance only works if enforced at post level.\
+
+\f2\b Severity:
+\f0\b0  
+\f2\b Significant
+\f0\b0 \
+\
+
+\f2\b 9) Phase Gates
+\f0\b0 \
+
+\f2\b Finding:
+\f0\b0  The phase gates now include commercial indicators, which is an improvement, but the decision logic is still incomplete. The plan does not fully resolve whether thresholds are joint or independent, and it references an \'93emergency outbound protocol\'94 without defining it. It also does not model runway if a Day-60 pivot is required.\
+
+\f2\b Underlying assumption:
+\f0\b0  The team can improvise the pivot if the gate fails.\
+
+\f2\b Assessment:
+\f0\b0  Weak. Better metrics do not equal better decisions if the operating response is undefined.\
+
+\f2\b Severity:
+\f0\b0  
+\f2\b Significant
+\f0\b0 \
+\
+
+\f2\b 10) Theory of Change
+\f0\b0 \
+
+\f2\b Finding:
+\f0\b0  Version 2.0\'92s revised theory is better than LinkedIn-only, but it may have 
+\f2\b traded acquisition risk for coordination risk
+\f0\b0 . There are now more channels, more funnel stages, more metrics, and more dependency on founder judgement. The plan\'92s North Star remains total diagnostic completions, but in a dual-channel system that should be segmented by source, because LinkedIn diagnostics and outbound diagnostics are unlikely to have the same economics or intent profile.\
+
+\f2\b Underlying assumption:
+\f0\b0  Added complexity is manageable by a founder + content operator + part-time associate.\
+
+\f2\b Assessment:
+\f0\b0  Not yet defensible. The strategic logic improved; the operating model is now the bottleneck.\
+
+\f2\b Severity:
+\f0\b0  
+\f2\b Critical
+\f0\b0 \
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs38 \cf2 4. The Three Things Most Likely to Cause This Plan to Fail
+\f0\b0\fs32 \
+\
+First, 
+\f2\b outbound underperforms in the first 90 days
+\f0\b0 .\
+The business needs early conversations before LinkedIn compounds. If response rates land in the high single digits rather than 15\'9625%, snapshot volume misses, diagnostics miss, and the base-case revenue model falls behind before proof assets exist.\
+\
+Second, 
+\f2\b founder capacity breaks at the exact moment the first clients land
+\f0\b0 .\
+Delivery begins to consume the founder, so content review falls, outbound slows, partner work slips, and demand generation weakens just as delivery complexity rises.\
+\
+Third, 
+\f2\b the plan\'92s evidence discipline degrades under volume pressure
+\f0\b0 .\
+A 12-month calendar of 180\'96220 LinkedIn posts plus long-form pieces cannot be sustained on a lightly governed evidence archive. Weakly sourced claims or overused enterprise-skewed statistics would directly undermine the \'93evidence-led\'94 positioning that the plan relies on.\
+\
+
+\f1\b\fs38 5. The Two Things Version 2.0 Gets Genuinely Right
+\f0\b0\fs32 \
+\
+The first is the 
+\f2\b abandonment of LinkedIn-only acquisition
+\f0\b0 . Making outbound and partner development structural from Day 1 is a substantive fix, not cosmetic.\
+\
+The second is the 
+\f2\b shift from vague ambition to explicit commercial machinery
+\f0\b0 . The funnel model, capacity table, evidence register, and competitor map make the plan auditable in a way Version 1.0 was not.\
+\
+
+\f1\b\fs38 6. Required Amendments Before Execution
+\f0\b0\fs32 \
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	1.	
+\f2\b Rebase Quarter 1 outbound assumptions.
+\f0\b0 \
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 Plan on 
+\f2\b 5\'9610% response
+\f0\b0 , not 15\'9625%, unless the list is demonstrably warm.\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	2.	
+\f2\b Model Board Briefing explicitly.
+\f0\b0 \
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 Add conversion, average monthly volume, time cost, and whether it replaces or precedes Snapshot.\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	3.	
+\f2\b Segment the North Star by channel.
+\f0\b0 \
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 Track LinkedIn-, outbound-, partner-, and network-sourced diagnostics separately, including downstream paid conversion.\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	4.	
+\f2\b Convert the founder capacity model into a hard operating rule.
+\f0\b0 \
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 If founder load exceeds 45 hours for two consecutive weeks, freeze new channel additions and trigger delivery support immediately.\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	5.	
+\f2\b Replace unvalidated differentiation with a live market test.
+\f0\b0 \
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 Do five mystery-shop calls and a structured competitor offer comparison before launch.\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	6.	
+\f2\b Turn the evidence register into publishing governance.
+\f0\b0 \
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li440\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 Every planned post should carry a source grade and approved wording, especially for enterprise-skewed or global statistics.\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs38 \cf2 7. Killer Question
+\f0\b0\fs32 \
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f2\b \cf2 What evidence do you have that a brand-new firm can generate enough qualified outbound conversations in Quarter 1 to compensate for the 60\'9690 day credibility lag in LinkedIn, and what is the operating plan if actual response rates come in at half the modelled level?\
+\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f0\b0 \cf2 Here\'92s the brutal version.\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs38 \cf2 Verdict
+\f0\b0\fs32 \
+\
+I would 
+\f2\b not approve this plan
+\f0\b0 .\
+Version 2.0 is smarter than Version 1.0, but it still reads like a document written by people who understand strategy better than they understand 
+\f2\b commercial reality
+\f0\b0 . It has improved the spreadsheet. It has not proved the business. The plan now admits LinkedIn alone cannot carry Year 1, adds outbound, adds partner referrals, adds a Board Briefing, adds hiring triggers, adds scenario tables \'97 and in doing so creates a more sophisticated way to hide the same underlying problem:\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f2\b \cf2 you still do not know where the first 10 real buyers are coming from, how they will convert, or who will actually have the time to serve them once they arrive.
+\f0\b0     \
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs38 \cf2 What\'92s actually wrong
+\f0\b0\fs32 \
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs34 \cf2 1) This is still a hope-based revenue model dressed up as a funnel
+\f0\b0\fs32 \
+\
+You have not fixed the core issue. You have made it look more respectable.\
+\
+The plan now says Year 1 diagnostics will come from:\
+\pard\tqr\tx100\tx260\li260\fi-260\sl324\slmult1\sb240\partightenfactor0
+\cf2 	\'95	35% LinkedIn organic\
+	\'95	30% founder outbound\
+	\'95	20% network referrals\
+	\'95	10% partner referrals\
+	\'95	5% other    \
+\
+That is not a model. That is a 
+\f2\b \cf2 wishlist allocation
+\f0\b0 \cf2 .\
+\
+The two most fragile sources in a brand-new firm are the ones you are leaning on hardest after LinkedIn:\
+	\'95	
+\f2\b \cf2 network referrals: 20%
+\f0\b0 \cf2 \
+	\'95	
+\f2\b \cf2 partner referrals: 10%
+\f0\b0 \cf2   \
+\
+Why exactly should a no-brand, no-proof, no-case-study firm assume 30% of Year 1 diagnostics will come from other people vouching for them?\
+\
+That is magical thinking.\
+\
+You have taken \'93we should get referrals\'94 and translated it into \'93therefore referrals will produce 12\'9620% of the funnel.\'94 No. Referrals are not a channel until they are 
+\f2\b \cf2 observed behaviour
+\f0\b0 \cf2 . Until then they are hope.\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs34 \cf2 2) The outbound assumptions are flattering, not credible
+\f0\b0\fs32 \
+\
+The plan assumes 40\'9660 named ICP accounts contacted per month yields:\
+\pard\tqr\tx100\tx260\li260\fi-260\sl324\slmult1\sb240\partightenfactor0
+\cf2 	\'95	15\'9625% responses / engaged conversations\
+	\'95	30\'9640% of those convert to snapshots\
+	\'95	40\'9650% of those convert to diagnostics\
+	\'95	giving 1\'963 diagnostics per month from outbound, from Month 1  \
+\
+That is absurdly generous for a new advisory firm.\
+\
+You are targeting CFOs, COOs, CIOs and CHROs in mid-market firms. Those people are busy, risk-sensitive, and already served by existing advisers. They do not owe time to a new consultancy because it sent a thoughtful message and posted four decent LinkedIn posts.\
+\
+This plan treats highly selective executives as if they are waiting to be nurtured into a diagnostic by a well-written note. They are not.\
+\
+The real problem is not that outbound is wrong. Outbound is necessary. The problem is that the plan assumes outbound behaves like 
+\f2\b \cf2 warm authority-led demand
+\f0\b0 \cf2  from Day 1. It will not. In the first 90 days, it will behave like cold outreach from an unknown firm. That means lower reply rates, lower meeting rates, lower trust, lower conversion.\
+\
+You have not built an outbound engine. You have built an outbound fantasy.\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs34 \cf2 3) The Board Briefing is a classic consultant move: add another box, increase complexity, feel clever
+\f0\b0\fs32 \
+\
+The service ladder is now:\
+\
+Board Briefing \uc0\u8594  Snapshot \u8594  Diagnostic \u8594  Literacy \u8594  Implementation \u8594  Transformation Retainer.  \
+\
+That is six stages.\
+\
+Six.\
+\
+For an early-stage firm with no brand and no social proof.\
+\
+This is exactly how plans get prettier while businesses get slower.\
+\
+If the Board Briefing is meant to reduce friction, then show the conversion logic. Show:\
+\pard\tqr\tx100\tx260\li260\fi-260\sl324\slmult1\sb240\partightenfactor0
+\cf2 	\'95	how many briefings per month,\
+	\'95	from which channel,\
+	\'95	at what close rate,\
+	\'95	with what founder time cost,\
+	\'95	and what percentage convert onward to snapshot or diagnostic.\
+\
+You do none of that. The Board Briefing exists in the narrative funnel, but not in the quantified funnel. The quantified model still basically runs DM \uc0\u8594  Snapshot \u8594  Diagnostic \u8594  Paid work.    \
+\
+So what is it?\
+\
+A real entry product, or a strategic decoration?\
+\
+Right now it looks like a decorative answer to a criticism: \'93service ladder too high-friction, so add a lower-friction rung.\'94 Fine. But every new rung is another conversion event, another operational demand, another sales explanation, another place for momentum to die.\
+\
+This plan does not simplify buying. It bureaucratises it.\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs34 \cf2 4) The founder capacity model proves the plan breaks
+\f0\b0\fs32 \
+\
+This is the funniest part. The plan tries to reassure the reader by adding a founder hour budget \'97 and accidentally proves the model is unstable.\
+\
+It says:\
+\pard\tqr\tx100\tx260\li260\fi-260\sl324\slmult1\sb240\partightenfactor0
+\cf2 	\'95	32\'9654 hours per week in Months 7\'9612\
+	\'95	while also saying 50 hours is the absolute sustainable ceiling\
+	\'95	and if hours exceed the ceiling, content is reduced first, then outbound, then partner meetings    \
+\
+Read that again.\
+\
+When the founder gets overloaded, the first things cut are:\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	1.	content,\
+	2.	outbound,\
+	3.	partner development.\
+\
+In other words, when delivery load rises, the plan cuts the exact activities that create future demand.\
+\
+That is not a scaling plan. That is a 
+\f2\b self-starvation loop
+\f0\b0 .\
+\
+The plan is basically saying:\
+\pard\tqr\tx100\tx260\li260\fi-260\sl324\slmult1\sb240\partightenfactor0
+\cf2 	\'95	marketing creates work,\
+	\'95	work kills marketing,\
+	\'95	killed marketing reduces future work,\
+	\'95	therefore growth becomes lumpy, exhausting, and fragile.\
+\
+This is not a hidden flaw. It is written down.\
+\
+Then the plan adds a \'93content quality kill switch\'94 saying if content review drops below 2 hours/week for 3 weeks, reduce posting cadence.  \
+\
+Fine. Sensible in isolation. But in system terms it means:\
+	\'95	as soon as delivery succeeds,\
+	\'95	marketing weakens,\
+	\'95	pipeline softens,\
+	\'95	revenue volatility increases.\
+\
+You have designed a firm that gets punished for winning.\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs34 \cf2 5) The competitor section is still self-congratulatory fiction
+\f0\b0\fs32 \
+\
+Credit where due: the plan now names competitors. Good. It finally admits the Australian AI advisory market is not white space.  \
+\
+Then it immediately undermines itself by claiming Ablative\'92s edge is the integrated \'93diagnostic-led, governance-first, workforce-embedded\'94 bundle, backed by a proprietary rubric \'97 while simultaneously noting that key comparators like IOTAi and AI Consulting Group still need validation against that claim.    \
+\
+That means your differentiation is not validated. It is asserted.\
+\
+You cannot say:\
+\pard\tqr\tx100\tx260\li260\fi-260\sl324\slmult1\sb240\partightenfactor0
+\cf2 	\'95	\'93No one combines these dimensions like we do,\'94\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\li260\sl324\slmult1\pardirnatural\partightenfactor0
+\cf2 and also say:\
+\pard\tqr\tx100\tx260\li260\fi-260\sl324\slmult1\sb240\partightenfactor0
+\cf2 	\'95	\'93this claim must be validated in market.\'94  \
+\
+Pick one.\
+\
+At the moment your position is:\
+\'93We are uniquely differentiated, pending confirmation.\'94\
+\
+That is not positioning. That is wishful branding.\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs34 \cf2 6) The evidence discipline is better on paper than in practice
+\f0\b0\fs32 \
+\
+The evidence register is a good idea. It classifies what is safe to use publicly and what needs caveats.  \
+\
+But the calendar still leans on enterprise-skewed or caveated stats as if they are emotionally compelling content anchors for a mid-market audience. The plan itself warns that some data is:\
+\pard\tqr\tx100\tx260\li260\fi-260\sl324\slmult1\sb240\partightenfactor0
+\cf2 	\'95	enterprise-skewed,\
+	\'95	global rather than Australian mid-market,\
+	\'95	or \'93internal only\'94 for public use framing.  \
+\
+That means the plan\'92s brand promise \'97 \'93we are the evidence-led adults in the room\'94 \'97 is precarious.\
+\
+Because if your content engine depends on statistics that need caveats every time they are used, then one rushed post, one ambiguous line, one overconfident summary, and your entire authority claim starts to look like dressed-up consultancy content marketing.\
+\
+And once that happens, you become exactly what you say you are not.\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs34 \cf2 7) The plan confuses activity architecture with commercial proof
+\f0\b0\fs32 \
+\
+This is the deepest strategic problem.\
+\
+The document is full of machinery:\
+\pard\tqr\tx100\tx260\li260\fi-260\sl324\slmult1\sb240\partightenfactor0
+\cf2 	\'95	channel mix,\
+	\'95	funnel stages,\
+	\'95	scenarios,\
+	\'95	monthly ramps,\
+	\'95	hiring triggers,\
+	\'95	partner programs,\
+	\'95	content pillars,\
+	\'95	diagnostics by source,\
+	\'95	fee revenue scenarios.  \
+\
+That all looks serious.\
+\
+But serious-looking process is not the same as validated demand.\
+\
+This plan still does not answer the only question that matters:\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f2\b \cf2 Why will a time-poor, risk-aware Australian mid-market executive choose this unknown firm over doing nothing, asking an existing adviser, buying a workshop, or taking a vendor meeting?
+\f0\b0 \
+\
+Not in theory.\
+Not in positioning language.\
+In reality.\
+\
+The plan\'92s answer is basically:\
+\pard\tqr\tx100\tx260\li260\fi-260\sl324\slmult1\sb240\partightenfactor0
+\cf2 	\'95	we will sound smart on LinkedIn,\
+	\'95	we will reach out thoughtfully,\
+	\'95	we will offer a lower-friction ladder,\
+	\'95	we will publish evidence-led content,\
+	\'95	and our rubric will make us feel more rigorous.\
+\
+That is not a hard commercial edge. That is a polished maybe.\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs38 \cf2 The harsh truth
+\f0\b0\fs32 \
+\
+This plan is not stupid. That is what makes it dangerous.\
+\
+Bad plans are easy to reject.\
+This one is intelligent enough to survive meetings while still being weak enough to fail in market.\
+\
+It has all the signs of strategic overproduction:\
+\pard\tqr\tx100\tx260\li260\fi-260\sl324\slmult1\sb240\partightenfactor0
+\cf2 	\'95	too many assumptions,\
+	\'95	too many moving parts,\
+	\'95	too much faith in elegant sequencing,\
+	\'95	not enough proof that buyers care.\
+\
+It does not have one acquisition engine. It has four half-engines:\
+	\'95	LinkedIn,\
+	\'95	outbound,\
+	\'95	partners,\
+	\'95	referrals.\
+\
+None is proven. All are load-bearing.\
+\
+That is not diversification. That is distributed fragility.\
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs38 \cf2 If I were being merciless in a boardroom
+\f0\b0\fs32 \
+\
+I would say this:\
+\
+\pard\tx860\tx1420\tx1980\tx2540\tx3100\tx3660\tx4220\tx4780\tx5340\tx5900\tx6460\tx7020\li300\sl324\slmult1\partightenfactor0
+\cf2 This is not yet a go-to-market plan. It is a sophisticated argument for why the founders deserve the benefit of the doubt.\
+\
+And I would ask three questions:\
+\pard\tqr\tx280\tx440\li440\fi-440\sl324\slmult1\sb240\partightenfactor0
+\cf2 	1.	
+\f2\b Which exact 25 organisations will you target in the first 45 days, and why are they more likely than average to buy from an unknown specialist?
+\f0\b0 \
+	2.	
+\f2\b What actual observed response rate are you willing to plan against for founder outbound in Quarter 1, not the aspirational one?
+\f0\b0 \
+	3.	
+\f2\b What gets cut immediately when the founder lands three paying clients: content, outbound, or delivery quality? Because you do not have the capacity to protect all three.
+\f0\b0   \
+\
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\sl324\slmult1\pardirnatural\partightenfactor0
+
+\f1\b\fs38 \cf2 Final tough-love verdict
+\f0\b0\fs32 \
+\
+Version 2.0 is an improvement.\
+It is also still too clever, too optimistic, too operationally delicate, and too dependent on unearned trust.\
+\
+It does not need more architecture.\
+It needs 
+\f2\b fewer assumptions and more proof
+\f0\b0 .\
+\
+Right now, this plan does not deserve execution at full scale. It deserves a 
+\f2\b 90-day market test
+\f0\b0  with:\
+\pard\tqr\tx100\tx260\li260\fi-260\sl324\slmult1\sb240\partightenfactor0
+\cf2 	\'95	one vertical,\
+	\'95	one primary offer,\
+	\'95	one outbound thesis,\
+	\'95	one clear proof asset,\
+	\'95	and brutally honest conversion tracking.\
+\
+Everything else is theatre.\
+}

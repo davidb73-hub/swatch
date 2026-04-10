@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export type ConceptKey = "a" | "b" | "c";
+export type ConceptKey = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o";
 
 const CONCEPTS: { key: ConceptKey; label: string; subtitle: string }[] = [
 	{
@@ -17,6 +17,66 @@ const CONCEPTS: { key: ConceptKey; label: string; subtitle: string }[] = [
 		key: "c",
 		label: "Chromatic",
 		subtitle: "prismatic · bold · saturated",
+	},
+	{
+		key: "d",
+		label: "The Crevasse",
+		subtitle: "topographic · geological · dark",
+	},
+	{
+		key: "e",
+		label: "The Ledger",
+		subtitle: "accounting · swiss · light",
+	},
+	{
+		key: "f",
+		label: "The Signal",
+		subtitle: "oscilloscope · phosphor · crt",
+	},
+	{
+		key: "g",
+		label: "The Audit",
+		subtitle: "terminal · log · governance",
+	},
+	{
+		key: "h",
+		label: "The Framework",
+		subtitle: "native brand · matrix · hover",
+	},
+	{
+		key: "i",
+		label: "The Rupture",
+		subtitle: "tear · drag · before/after",
+	},
+	{
+		key: "j",
+		label: "The Brief",
+		subtitle: "classified · redaction · reveal",
+	},
+	{
+		key: "k",
+		label: "The Dispatch",
+		subtitle: "editorial · newspaper · data",
+	},
+	{
+		key: "l",
+		label: "The Diagnostic",
+		subtitle: "product · score · dashboard",
+	},
+	{
+		key: "m",
+		label: "The Proof",
+		subtitle: "evidence wall · filterable · hover",
+	},
+	{
+		key: "n",
+		label: "The Contrast",
+		subtitle: "competitive · table · rebuttal",
+	},
+	{
+		key: "o",
+		label: "The Weight",
+		subtitle: "typographic · cinematic · single stat",
 	},
 ];
 
