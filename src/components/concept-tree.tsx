@@ -1,6 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 
-export type ConceptKey = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o";
+export type ConceptKey =
+	| "a"
+	| "b"
+	| "c"
+	| "d"
+	| "e"
+	| "f"
+	| "g"
+	| "h"
+	| "i"
+	| "j"
+	| "k"
+	| "l"
+	| "m"
+	| "n"
+	| "o";
 
 const CONCEPTS: { key: ConceptKey; label: string; subtitle: string }[] = [
 	{

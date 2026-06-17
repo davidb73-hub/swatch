@@ -6,7 +6,19 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"ignoreUnknown": false
+		"ignoreUnknown": false,
+		"includes": [
+			"*.json",
+			"*.ts",
+			"*.tsx",
+			"src/**",
+			"docs/**",
+			".github/**",
+			"!src/concepts",
+			"!node_modules",
+			"!dist",
+			"!output"
+		]
 	},
 	"formatter": {
 		"enabled": true,
